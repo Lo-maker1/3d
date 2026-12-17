@@ -1,0 +1,40 @@
+name: Run Oddelyx Predictor on GitHub
+
+on:
+  workflow_dispatch:
+    inputs:
+      data_file:
+        description: "Nom du fichier JSON dans le dépôt"
+        required: true
+        default: "rounds_data.json"
+      seuil:
+        description: "Seuil de confiance (ex: 0.58)"
+        required: true
+        default: "0.58"
+
+jobs:
+  predict:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Lancer la prédiction
+        run: python predict_cli.py "${{ inputs.data_file }}" --seuil "${{ inputs.seuil }}" --export-json result/prediction.json
+
+      - name: Afficher le résultat dans les logs
+        run: cat result/prediction.json
+
+      - name: Mettre à disposition le fichier résultat
+        uses: actions/upload-artifact@v4
+        with:
+          name: prediction-result
+          path: result/prediction.json

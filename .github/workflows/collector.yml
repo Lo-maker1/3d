@@ -23,6 +23,9 @@ jobs:
       - name: Install httpx
         run: pip install httpx
 
+      - name: Check script path
+        run: ls -la && ls -la scripts 2>/dev/null || true
+
       - name: Run collector
         run: python scripts/collector_mvp.py
 

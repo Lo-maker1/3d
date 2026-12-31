@@ -20,8 +20,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install httpx
-        run: pip install httpx
+      - name: Install dependencies
+        run: pip install httpx beautifulsoup4
 
       - name: Check script path
         run: ls -la && ls -la scripts 2>/dev/null || true
@@ -29,9 +29,14 @@ jobs:
       - name: Run collector
         run: python scripts/collector_mvp.py
 
+      - name: Parse matches
+        run: python scripts/parse_matches.py
+
       - name: Upload snapshots
         uses: actions/upload-artifact@v4
         with:
           name: snapshots-${{ github.run_number }}
-          path: snapshots/
+          path: |
+            snapshots/
+            parsed_matches.json
           retention-days: 7

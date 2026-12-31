@@ -32,6 +32,9 @@ jobs:
       - name: Parse matches
         run: python scripts/parse_matches.py
 
+      - name: Build top picks
+        run: python scripts/build_picks.py
+
       - name: Upload snapshots
         uses: actions/upload-artifact@v4
         with:
@@ -39,4 +42,5 @@ jobs:
           path: |
             snapshots/
             parsed_matches.json
+            daily_picks.json
           retention-days: 7
